@@ -1,0 +1,157 @@
+/*
+ * Copyright: (c) 2024, Alex Kaul
+ * GNU General Public License v3.0 or later (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
+ */
+
+.workflow-switcher-bar {
+  background-color: var(--freeter-workflowSwitcherBackground);
+  border-bottom: 1px solid var(--freeter-workflowSwitcherBorder);
+  z-index: 2;
+  box-sizing: content-box;
+  height: 36px;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+.workflow-switcher-bar-section {
+  box-sizing: border-box;
+  padding: 0 6px;
+  display: flex;
+  &:not(:last-child) {
+    border-right: 1px solid var(--freeter-workflowSwitcherBorder);
+  }
+}
+
+.workflow-switcher-bar-palette-section {
+  padding: 0;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.workflow-switcher-bar-project-switcher-section {
+  align-items: center;
+  flex-shrink: 0;
+  .project-switcher {
+    height: 32px;
+    line-height: 20px;
+    margin-right: 2px;
+  }
+}
+
+.workflow-switcher {
+  flex-grow: 1;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  box-sizing: content-box;
+  margin-bottom: -1px;
+  &.is-drop-area {
+    background-color: var(--freeter-workflowSwitcherDropAreaBackground);
+  }
+  &:not(:hover)::-webkit-scrollbar{
+    display: none;
+  }
+}
+
+.workflow-switcher-action-bar {
+  height: 36px;
+  margin: 0 24px 0 12px;
+  min-width: 100px;
+  padding:0;
+  &:first-child {
+    padding-left: 12px;
+  }
+}
+.workflow-switcher.dont-show-action-bar {
+  .workflow-switcher-action-bar {
+    display: none;
+  }
+}
+
+.workflow-switcher-item {
+  position: relative;
+  display: inline-block;
+  margin-top: -1px;
+  &:not(:first-child) {
+    margin-left:-1px;
+  }
+}
+
+.workflow-switcher-item-button,
+.workflow-switcher-item-name-editor {
+  outline-offset: -2px;
+  margin: 0;
+  padding: 0 48px 0 12px;
+  border: 1px solid var(--freeter-workflowSwitcherBorder);
+  box-sizing: border-box;
+  height: 38px;
+  line-height: 36px;
+  font-size: 14px;
+  text-align: left;
+}
+.workflow-switcher-item-button {
+  display: inline-block;
+  background-color: var(--freeter-workflowSwitcherTabBackground);
+  color: var(--freeter-workflowSwitcherTabColor);
+  white-space: nowrap;
+  min-width: 124px;
+  cursor: pointer;
+}
+
+.workflow-switcher-item-name-editor {
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  border-bottom-color: var(--freeter-workflowSwitcherTabOpenBackground);
+}
+
+.workflow-switcher-item-action-bar {
+  visibility: hidden;
+  position: absolute;
+  top: 6px;
+  right: 2px;
+  bottom: 6px;
+  background-color: var(--freeter-workflowSwitcherTabBackground);
+  border-left: 1px solid var(--freeter-workflowSwitcherBorder);
+}
+
+.workflow-switcher-item {
+  &:hover {
+    > .workflow-switcher-item-button, .workflow-switcher-item-action-bar {
+      background-color: var(--freeter-workflowSwitcherTabHoverBackground);
+      color: var(--freeter-workflowSwitcherTabHoverColor);
+    }
+  }
+  &:has(> .workflow-switcher-item-button[aria-selected="true"]) {
+    > .workflow-switcher-item-button {
+      background-color: var(--freeter-workflowSwitcherTabOpenBackground);
+      border-bottom-color: var(--freeter-workflowSwitcherTabOpenBackground);
+      color: var(--freeter-workflowSwitcherTabOpenColor);
+    }
+    > .workflow-switcher-item-action-bar {
+      background-color: var(--freeter-workflowSwitcherTabOpenBackground);
+    }
+  }
+  &:has(> .workflow-switcher-item-button.is-drop-area) {
+    > .workflow-switcher-item-button {
+      background-color: var(--freeter-workflowSwitcherDropAreaBackground);
+    }
+  }
+}
+
+.workflow-switcher:not(.dont-show-action-bar) {
+  .workflow-switcher-item {
+    &:hover, &:focus-within {
+      .workflow-switcher-item-action-bar {
+        visibility: visible;
+      }
+    }
+  }
+}
+

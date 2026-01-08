@@ -1,0 +1,116 @@
+/*
+ * Copyright: (c) 2024, Alex Kaul
+ * GNU General Public License v3.0 or later (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
+ */
+
+.palette {
+  background-color: var(--freeter-paletteBackground);
+  // border: 1px solid var(--freeter-paletteBorder);
+}
+
+@mixin palette-tab-hover {
+  color: var(--freeter-paletteTabHoverColor);
+  background-color: var(--freeter-paletteTabHoverBackground);
+}
+
+.palette-tab {
+  z-index:1;
+  display: inline-block;
+  font-family: 'Roboto Condensed';
+  font-size: 16px;
+  line-height: 16px;
+  background-color: var(--freeter-paletteTabBackground);
+  color: var(--freeter-paletteTabColor);
+  &:not(:first-child) {
+    border-left:1px solid var(--freeter-paletteBorder);
+  }
+}
+.palette:not(.hide-sections) {
+  .palette-tab {
+    &:hover {
+      @include palette-tab-hover;
+    }
+  }
+}
+.pos-tab-bar {
+  .palette-tab {
+    padding: 10px 12px;
+  }
+}
+.pos-top-bar {
+  .palette-tab {
+    padding: 22px 16px;
+  }
+}
+
+.palette-section {
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y:auto;
+  width: 100%;
+  z-index:0;
+  max-height: 500px;
+  display: none;
+  background-color: var(--freeter-paletteSectionBackground);
+  box-shadow: 0 4px 8px 0 var(--freeter-paletteShadow);
+}
+.palette-sectionnote {
+  padding: 18px;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--freeter-paletteNoteColor);
+}
+
+$sections: 'add', 'paste';
+@each $section in $sections {
+  .palette-tab-#{$section}:hover ~ .palette-section-#{$section} {
+    display: block;
+  }
+
+  .palette-section-#{$section}:hover {
+    display: block;
+  }
+
+  .palette-tab-#{$section}:has(~ .palette-section-#{$section}:hover) {
+    @include palette-tab-hover;
+  }
+}
+.palette.hide-sections {
+  .palette-section {
+    // The display:none, visibility:hidden block the native drag
+    // Using the transform method to fix that
+    transition: transform 0.01s;
+    transform: translateX(-9999px);
+  }
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  box-sizing: content-box;
+  height: 36px;
+  line-height: 36px;
+  padding: 6px 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  background-color: var(--freeter-paletteItemBackground);
+  color: var(--freeter-paletteItemColor);
+  &:hover {
+    background-color: var(--freeter-paletteItemHoverBackground);
+    color: var(--freeter-paletteItemHoverColor);
+  }
+}
+
+.palette-item-name {
+  flex: 1;
+  font-size: 14px;
+  line-height: 14px;
+  margin-top: 2px;
+}
+
+.palette-item-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-right: 6px;
+}

@@ -1,0 +1,66 @@
+/*
+ * Copyright: (c) 2024, Alex Kaul
+ * GNU General Public License v3.0 or later (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
+ */
+
+.settings-screen-panel {
+  padding: 30px 36px;
+  box-sizing: border-box;
+  overflow: auto;
+  &:not(:hover)::-webkit-scrollbar{
+    display: none;
+  }
+
+  font-size: 14px;
+  color: var(--freeter-settingsScreenPanelColor);
+  fieldset:not(:first-child) {
+    margin-top: 24px;
+  }
+  fieldset {
+    > label {
+      box-sizing: border-box;
+      font-weight: 500;
+      display: inline-block;
+      .more-info {
+        vertical-align: middle;
+        margin-left: 12px;
+        margin-top: -2px;
+      }
+    }
+    > div > * {
+      margin-top: 12px;
+    }
+    > div > fieldset {
+      &:not(:first-child) {
+        margin-top: 12px;
+      }
+      margin-left: 12px;
+    }
+  }
+  ul {
+    margin:0;
+    padding:0;
+    list-style: none;
+  }
+  li {
+    margin: 0;
+    padding:0;
+  }
+  .setting-row {
+    display: flex;
+    align-items: center;
+    > *:not(:last-child) {
+      margin-right: 6px;
+    }
+  }
+  input[type=text], select, textarea {
+    display: block;
+    line-height: 22px;
+    padding: 2px 6px;
+    width: 240px;
+    box-sizing: border-box;
+  }
+  textarea {
+    height: 120px;
+  }
+}

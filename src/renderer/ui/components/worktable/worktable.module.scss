@@ -1,0 +1,33 @@
+/*
+ * Copyright: (c) 2024, Alex Kaul
+ * GNU General Public License v3.0 or later (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
+ */
+
+.no-workflows, .worktable {
+  position: relative;
+  flex-grow: 1;
+}
+
+.worktable {
+  overflow: hidden;
+  background: var(--freeter-worktableBackground);
+}
+
+.no-workflows {
+  background-color: var(--freeter-inAppNoteNoWorkflowsBackground);
+}
+
+.edit-mode-icon, .add-icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 6px;
+  color: var(--freeter-inAppNoteIconColor);
+}
+.edit-mode-icon {
+  width: 24px;
+  height: 24px;
+}
+.add-icon {
+  width: 14px;
+  height: 14px;
+}
